@@ -1,0 +1,9 @@
+body{
+    max-width: 50em;
+    margin: 0 auto;
+    background-color: blanchedalmond;
+}
+
+h1 {
+    font-size: 24px;
+}
