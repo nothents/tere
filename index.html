@@ -5,6 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+    <script>
+
+        window.onload = function(){
+            let algne = document.getElementById("clicks");
+            algne.innerHTML = localStorage.getItem("test");
+        }
+        
+        function kaunter(){
+            let algne = document.getElementById("clicks");
+            let tulemus = Number(algne.innerHTML) +1;
+            algne.innerHTML = tulemus;
+
+            localStorage.setItem("test", tulemus);
+        }
+        
+    </script>
 </head>
 <body>
    
@@ -16,6 +33,9 @@
     <h1 style="color: brown;" >Minecraft tutorial</h1>
     <p>crazy crazy stuff</p>
     <a href="http://classic.minecraft.net/">Tasuta minecraft</a>
-    <img src="image/maxresdefault.jpg" alt="">
+
+<h2>Klikke kokku: <span id="clicks">0</span></h2>
+
+    <img src="image/maxresdefault.jpg" alt="minecraft" onclick="kaunter()">
 </body>
 </html>
