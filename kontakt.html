@@ -1,20 +1,151 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="et">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Kontakt - TuumaEhitus</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Navigatsiooni riba -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">⚛️ TuumaEhitus</div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Avaleht</a>
+                <a href="index.html#features" class="nav-link">Omadused</a>
+                <a href="index.html#technology" class="nav-link">Tehnoloogia</a>
+                <a href="kontakt.html" class="nav-link active">Kontakt</a>
+            </div>
+        </div>
+    </nav>
 
-     <a href="index.html">Avaleht</a>
-    <a href="kontakt.html">Kontakt</a>
-   
-    <h1>Ole kõva</h1>
-    
-    <h2>nagu päriselt see on tasuta</h2>
-    <p>notch.minecraft@gmail.com</p>
+    <!-- Kontakti peaosa -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Kontakteeri Meid</h1>
+            <p>Küsimused tuumaenergias? Saatke meile sõnum!</p>
+        </div>
+    </section>
 
+    <!-- Kontakti vorm -->
+    <section class="contact-section">
+        <div class="contact-container">
+            <div class="contact-form">
+                <h2>Saatke Sõnum</h2>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nimi:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-posti Aadress:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Teema:</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Sõnum:</label>
+                        <textarea id="message" name="message" rows="6" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Saada Sõnum</button>
+                </form>
+                <div id="formMessage" class="form-message"></div>
+            </div>
 
+            <div class="contact-info">
+                <h2>Kontakti Andmed</h2>
+                <div class="info-item">
+                    <h3>📍 Asukoht</h3>
+                    <p>Tallinn, Eesti</p>
+                </div>
+                <div class="info-item">
+                    <h3>📧 E-post</h3>
+                    <p><a href="mailto:info@tuumaehitus.ee">info@tuumaehitus.ee</a></p>
+                </div>
+                <div class="info-item">
+                    <h3>📞 Telefon</h3>
+                    <p><a href="tel:+3725551234">+372 555 1234</a></p>
+                </div>
+                <div class="info-item">
+                    <h3>🕐 Tööaeg</h3>
+                    <p>Esmaspäev - Reede: 9:00 - 17:00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+        <h2>Korduma Kippuvad Küsimused</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <h3 onclick="toggleFAQ(this)">Kas tuumaenergia on ohutu? ▼</h3>
+                <p class="faq-answer">Jah, tänapäevased tuumaelektrijaamad kasutavad kõrgtasemelisi turvasüsteeme. Tuumaõnnetus jääb väga haruldaste sündmuste hulka.</p>
+            </div>
+            <div class="faq-item">
+                <h3 onclick="toggleFAQ(this)">Kuidas käsitletakse tuumajäätmeid? ▼</h3>
+                <p class="faq-answer">Kasutatud kütus käsitletakse spetsialiseeritud rajatistes ja säilitatakse ohutu viisil. Teadlased töötavad pidevalt uute ladustamise meetodite kallal.</p>
+            </div>
+            <div class="faq-item">
+                <h3 onclick="toggleFAQ(this)">Mis on tuumakiraaretus? ▼</h3>
+                <p class="faq-answer">Tuumakiraaretus on kontrollitud tuumareaktsioon, kus neuroonid põhjustavad uraniaatomi tuumade lõhustumist, mille tulemusena vabaneb suur hulk energiat.</p>
+            </div>
+            <div class="faq-item">
+                <h3 onclick="toggleFAQ(this)">Kui pikad on tuumaelektrijaamade ressursid? ▼</h3>
+                <p class="faq-answer">Tuumaelektrijaamad on disainitud kestma 40-60 aastat ja neid saab pikendada mooderniseerimisega.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 TuumaEhitus Projekt. Kõik õigused kaitstud.</p>
+        <button class="btn-small" onclick="toggleDarkMode()">🌙 Pimedale režiimile</button>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // FAQ funktsioonid
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const isVisible = answer.style.display === 'block';
+            
+            // Sule kõik muud FAQ-d
+            document.querySelectorAll('.faq-answer').forEach(item => {
+                item.style.display = 'none';
+            });
+            
+            // Muuda praeguse FAQ nähtavust
+            if (!isVisible) {
+                answer.style.display = 'block';
+                answer.style.animation = 'fadeInUp 0.3s ease';
+            }
+        }
+
+        // Vormi esitamine
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Siin saadaks andmed serverisse (praegu simuleerime)
+            const formMessage = document.getElementById('formMessage');
+            formMessage.textContent = 'Aitäh! Sõnum saadeti edukalt. Me anname teatavaks peagi!';
+            formMessage.style.color = 'green';
+            formMessage.style.marginTop = '1rem';
+            
+            // Tühjenda vorm
+            this.reset();
+            
+            // Pea meeles, et tegelikus projektis tuleks saata andmed API-le
+            console.log({name, email, subject, message});
+        });
+    </script>
 </body>
 </html>

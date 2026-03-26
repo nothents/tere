@@ -1,41 +1,109 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="et">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Tuumaehitus - Tuleviku Energia</title>
     <link rel="stylesheet" href="style.css">
-    <script src="script.js"></script>
-    <script>
-
-        window.onload = function(){
-            let algne = document.getElementById("clicks");
-            algne.innerHTML = localStorage.getItem("test");
-        }
-        
-        function kaunter(){
-            let algne = document.getElementById("clicks");
-            let tulemus = Number(algne.innerHTML) +1;
-            algne.innerHTML = tulemus;
-
-            localStorage.setItem("test", tulemus);
-        }
-        
-    </script>
 </head>
 <body>
-   
-    <div class="nav"
-    <a href="index.html">Avaleht</a>
-    <a href="kontakt.html">Kontakt</a>
-    </div>
-    
-    <h1 style="color: brown;" >Minecraft tutorial</h1>
-    <p>crazy crazy stuff</p>
-    <a href="http://classic.minecraft.net/">Tasuta minecraft</a>
+    <!-- Navigatsiooni riba -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">⚛️ TuumaEhitus</div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link active">Avaleht</a>
+                <a href="#features" class="nav-link">Omadused</a>
+                <a href="#technology" class="nav-link">Tehnoloogia</a>
+                <a href="kontakt.html" class="nav-link">Kontakt</a>
+            </div>
+        </div>
+    </nav>
 
-<h2>Klikke kokku: <span id="clicks">0</span></h2>
+    <!-- Peaosa -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Tuumaenergia - Tuleviku Energia</h1>
+            <p>Ohutu, puhas ja tõhus energiaallikas inimkonnale</p>
+            <button class="btn" onclick="scrollToFeatures()">Rohkem Infot</button>
+        </div>
+    </header>
 
-    <img src="image/maxresdefault.jpg" alt="minecraft" onclick="kaunter()">
+    <!-- Omadused -->
+    <section id="features" class="features">
+        <h2>Tuumaehituse Omadused</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔋</div>
+                <h3>Suur Võimsus</h3>
+                <p>Tuumaelektrijaamad toodavad suurt kogust elektrit minimaalsete ressurssidega.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3>Keskkonna Sõbralik</h3>
+                <p>Nullpärase CO2 heitkoga tootmine - kliimamuutuste vastu võitlemine.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Turvalised Süsteemid</h3>
+                <p>Tänapäevased tuumajaamas kasutavad mitmekordseid turvasüsteeme.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Majanduslik</h3>
+                <p>Pikaajaline investeering koos madala käitamiskuluga.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tehnoloogia -->
+    <section id="technology" class="technology">
+        <h2>Tuumaelektrijaama Komponendid</h2>
+        <div class="tech-container">
+            <div class="tech-item">
+                <h3>Reaktor</h3>
+                <p>Südamik, kus toimub uraniaatomi lõhustumine ja soojuse tootmine.</p>
+            </div>
+            <div class="tech-item">
+                <h3>Jahutussüsteem</h3>
+                <p>Primaar- ja sekundaarsüsteem soojuse juhtimiseks.</p>
+            </div>
+            <div class="tech-item">
+                <h3>Turbiinid</h3>
+                <p>Auruturbiinid, mis muundavad soojuse mehaaniliseks energiaks.</p>
+            </div>
+            <div class="tech-item">
+                <h3>Generaator</h3>
+                <p>Elektrivoolu tootmine ja jaotamine võrgus.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistika -->
+    <section class="stats">
+        <h2>Tuumaenergia Maailmas</h2>
+        <div class="stats-grid">
+            <div class="stat-box">
+                <h4>400+</h4>
+                <p>Tuumaelektrijaamad maailmas</p>
+            </div>
+            <div class="stat-box">
+                <h4>10%</h4>
+                <p>Maailma elektrist tuleb tuumaenergias</p>
+            </div>
+            <div class="stat-box">
+                <h4>0 g/kWh</h4>
+                <p>CO2 heitkond tootmise ajal</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 TuumaEhitus Projekt. Kõik õigused kaitstud.</p>
+        <button class="btn-small" onclick="toggleDarkMode()">🌙 Pimedale režiimile</button>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
